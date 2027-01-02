@@ -21,10 +21,9 @@ export function Navbar() {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -36,59 +35,58 @@ export function Navbar() {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? "glass-card border-b border-border/50 shadow-lg"
           : "bg-transparent"
       }`}
     >
-      <nav className="container-custom flex items-center justify-between h-14 md:h-16">
-        {/* Logo */}
-        <Link to="/">
+      <nav className="container-custom flex items-center justify-between h-16">
+        {/* Original Gideon Otuedor Logo */}
+        <Link to="/" className="shrink-0">
           <motion.div
-            className="flex items-center gap-2"
+            className="flex items-center gap-2.5"
             whileHover={{ scale: 1.02 }}
           >
-            <img 
-              src="/favicon.png" 
-              alt="GO Logo" 
-              className="w-8 h-8 md:w-10 md:h-10"
+            <img
+              src="/favicon.png"
+              alt="Gideon Otuedor logo"
+              className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover shrink-0"
             />
-            <span className="text-xl md:text-2xl font-bold text-gradient">
+            <span className="text-lg md:text-xl font-bold text-gradient whitespace-nowrap">
               GO<span className="text-foreground">.</span>
             </span>
           </motion.div>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link, index) => (
-            <Link
-              key={link.name}
-              to={link.href}
-              className={`text-sm font-medium transition-colors relative group ${
-                location.pathname === link.href
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <motion.span
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+        <div className="hidden md:flex items-center gap-7">
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                to={link.href}
+                className={`text-sm font-medium transition-colors relative group whitespace-nowrap shrink-0 ${
+                  isActive
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {link.name}
-              </motion.span>
-              <span className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-300 ${
-                location.pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
-              }`} />
-            </Link>
-          ))}
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </Link>
+            );
+          })}
           {user && (
             <Link
               to="/admin"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card border border-primary/30 text-foreground hover:glow-primary transition-all duration-300"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card border border-primary/30 text-sm text-foreground hover:glow-primary transition-all duration-300 whitespace-nowrap shrink-0"
             >
               <Settings className="w-4 h-4" />
               Admin
@@ -98,9 +96,10 @@ export function Navbar() {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="flex md:hidden items-center gap-4">
+        <div className="flex md:hidden items-center gap-3 shrink-0">
           <ThemeToggle />
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="p-2 text-foreground"
             aria-label="Toggle menu"
@@ -117,14 +116,14 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass-card border-t border-border/50"
+            className="md:hidden glass-card border-t border-border/50 overflow-hidden"
           >
-            <div className="container-custom py-6 flex flex-col gap-4">
+            <div className="container-custom py-6 flex flex-col gap-3">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`text-lg font-medium transition-colors py-2 ${
+                  className={`text-base font-medium transition-colors py-2 ${
                     location.pathname === link.href
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"

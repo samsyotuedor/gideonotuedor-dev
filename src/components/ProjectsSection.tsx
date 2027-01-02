@@ -3,7 +3,6 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { ExternalLink, Github, Layers } from "lucide-react";
 
-import churchplusImg from "@/assets/projects/churchplus.png";
 import projectVenusImg from "@/assets/projects/project-venus.png";
 import productdriveImg from "@/assets/projects/productdrive.png";
 import quiverImg from "@/assets/projects/quiver.png";
@@ -16,7 +15,7 @@ const projects = [
     features: ["Member Management", "Attendance Tracking", "Financial Reports"],
     type: "Enterprise SaaS",
     gradient: "from-blue-500 to-cyan-500",
-    image: churchplusImg,
+    image: "/assets/aistudio/image_4eeaf178.png",
   },
   {
     title: "Learning Management System",

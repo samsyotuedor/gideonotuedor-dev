@@ -1,36 +1,30 @@
-import { motion } from "framer-motion";
-import { Code, Palette, GitBranch, Server } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const skillCategories = [
   {
-    title: "Frontend",
-    icon: Code,
-    skills: ["JavaScript", "TypeScript", "React", "Next.js", "Vue.js"],
+    title: "Frontend Engineering",
+    skills: ["TypeScript", "JavaScript (ES6+)", "React", "Next.js", "Vue 3 & Pinia"],
   },
   {
     title: "Backend & Data",
-    icon: Server,
-    skills: ["Node.js", "REST APIs", "GraphQL", "PostgreSQL"],
+    skills: ["Node.js", "REST APIs", "GraphQL", "PostgreSQL", "MongoDB"],
   },
   {
-    title: "UI & Design",
-    icon: Palette,
-    skills: ["Tailwind CSS", "Sass/SCSS", "Figma", "Framer Motion"],
+    title: "UI & Design Systems",
+    skills: ["Tailwind CSS", "Component Libraries", "Sass / SCSS", "Figma", "Accessibility"],
   },
   {
-    title: "Workflow",
-    icon: GitBranch,
-    skills: ["Git", "CI/CD", "Agile/Scrum", "Testing"],
+    title: "Delivery & Leadership",
+    skills: ["CI/CD Pipelines", "Git & Code Reviews", "System Architecture", "Agile Execution", "Mentoring"],
   },
 ];
 
 export function SkillsPreview() {
   return (
-    <section id="skills" className="section-padding relative">
-      <div className="container-custom relative z-10">
+    <section id="skills" className="section-padding">
+      <div className="container-custom">
         <SectionHeading
-          index="05"
+          index="04"
           eyebrow="Expertise"
           title={
             <>
@@ -40,28 +34,20 @@ export function SkillsPreview() {
           link={{ to: "/skills", label: "All skills" }}
         />
 
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {skillCategories.map((category, index) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              className="group bg-card p-6 md:p-8 transition-colors hover:bg-secondary/40"
-            >
-              <div className="mb-6 inline-flex rounded-xl border border-border p-2.5 transition-colors group-hover:border-primary/40">
-                <category.icon className="h-5 w-5 text-primary" />
-              </div>
-              <h3 className="mb-4 text-lg font-semibold text-foreground">{category.title}</h3>
-              <ul className="space-y-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+          {skillCategories.map((category) => (
+            <div key={category.title} className="border-t border-border pt-6">
+              <h3 className="text-base font-semibold text-foreground">
+                {category.title}
+              </h3>
+              <ul className="mt-4 space-y-2.5">
                 {category.skills.map((skill) => (
                   <li key={skill} className="text-sm text-muted-foreground">
                     {skill}
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

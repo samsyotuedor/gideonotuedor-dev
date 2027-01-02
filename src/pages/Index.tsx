@@ -2,44 +2,43 @@ import { Suspense, lazy } from "react";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { TechStrip } from "@/components/TechStrip";
-import { AboutPreview } from "@/components/previews/AboutPreview";
-import { ExperiencePreview } from "@/components/previews/ExperiencePreview";
 import { ProjectsPreview } from "@/components/previews/ProjectsPreview";
-import { ImpactSection } from "@/components/ImpactSection";
+import { ExperiencePreview } from "@/components/previews/ExperiencePreview";
+import { AboutPreview } from "@/components/previews/AboutPreview";
 import { SkillsPreview } from "@/components/previews/SkillsPreview";
-import { ContactPreview } from "@/components/previews/ContactPreview";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { ImpactSection } from "@/components/ImpactSection";
 import { BookingSection } from "@/components/BookingSection";
+import { ContactPreview } from "@/components/previews/ContactPreview";
 import { Footer } from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
 import { PageTransition } from "@/components/PageTransition";
 
 const ParticleBackground = lazy(() =>
-  import("@/components/3d/ParticleBackground").then((m) => ({ default: m.ParticleBackground }))
+  import("@/components/3d/ParticleBackground").then((m) => ({
+    default: m.ParticleBackground,
+  }))
 );
 
 const Index = () => {
   return (
     <PageTransition>
-      <main className="min-h-screen bg-background relative">
-        <CustomCursor />
+      <div className="min-h-screen bg-background text-foreground relative">
         <Suspense fallback={null}>
           <ParticleBackground />
         </Suspense>
-
         <Navbar />
-        <HeroSection />
-        <TechStrip />
-        <AboutPreview />
-        <ExperiencePreview />
-        <ProjectsPreview />
-        <ImpactSection />
-        <SkillsPreview />
-        <TestimonialsSection />
-        <BookingSection />
-        <ContactPreview />
+        <main className="relative z-10">
+          <HeroSection />
+          <TechStrip />
+          <ProjectsPreview />
+          <ExperiencePreview />
+          <AboutPreview />
+          <SkillsPreview />
+          <ImpactSection />
+          <BookingSection />
+          <ContactPreview />
+        </main>
         <Footer />
-      </main>
+      </div>
     </PageTransition>
   );
 };

@@ -7,11 +7,12 @@ export function ThemeToggle() {
 
   return (
     <motion.button
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
+      type="button"
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.92 }}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="relative p-2 rounded-full glass-card glow-primary transition-all duration-300"
-      aria-label="Toggle theme"
+      className="relative p-2 rounded-full glass-card border border-border/60 glow-primary transition-all duration-300"
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       <motion.div
         initial={false}

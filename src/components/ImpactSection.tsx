@@ -1,42 +1,59 @@
-import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/SectionHeading";
 
-const metrics = [
-  { value: "35%", label: "Fewer release issues", detail: "CI/CD pipelines at Complustech" },
-  { value: "25%", label: "Faster development", detail: "Shared design system" },
-  { value: "40%", label: "Faster load times", detail: "Venus learning platform" },
-  { value: "20%", label: "More user engagement", detail: "Product UX improvements" },
+const principles = [
+  {
+    index: "01",
+    title: "Ship reliably through automation",
+    body: "Good architecture shows up at release time. I standardize CI/CD pipelines, preview environments, and automated checks so teams deploy frequently with fewer surprises.",
+    proof: "35% fewer release issues across production deployments at Complustech.",
+  },
+  {
+    index: "02",
+    title: "Design systems that compound speed",
+    body: "Consistent UI primitives eliminate repetitive rework. I build accessible, composable component libraries that align designers and engineers around one source of truth.",
+    proof: "25% faster feature development and 30% time saved on reusable LMS components.",
+  },
+  {
+    index: "03",
+    title: "Performance is a product feature",
+    body: "Users feel latency before they notice polish. I optimize rendering, asset delivery, and state management to keep data-dense applications crisp on every device.",
+    proof: "40% faster page load times on the Venus learning platform.",
+  },
 ];
 
 export function ImpactSection() {
   return (
-    <section className="section-padding relative">
-      <div className="container-custom relative z-10">
+    <section id="approach" className="section-padding border-y border-border bg-card/40">
+      <div className="container-custom">
         <SectionHeading
-          index="04"
-          eyebrow="Results"
+          index="05"
+          eyebrow="How I work"
           title={
             <>
-              Impact that <span className="text-gradient">matters</span>
+              Engineering principles backed by{" "}
+              <span className="text-gradient">outcomes</span>
             </>
           }
-          description="Measurable outcomes from products and teams I've led."
+          description="Practical standards developed across five years of building and leading production web teams."
         />
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-border bg-border">
-          {metrics.map((m, i) => (
-            <motion.div
-              key={m.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08, duration: 0.5 }}
-              className="bg-card p-6 md:p-8"
+        <div className="grid gap-8 md:grid-cols-3">
+          {principles.map((p) => (
+            <div
+              key={p.index}
+              className="flex flex-col rounded-2xl border border-border bg-card p-7 hover:border-primary/40 transition-colors"
             >
-              <p className="text-4xl md:text-5xl font-semibold tracking-tight text-gradient">{m.value}</p>
-              <p className="mt-3 font-medium text-foreground">{m.label}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{m.detail}</p>
-            </motion.div>
+              <p className="text-xs font-semibold tabular-nums text-primary">{p.index}.</p>
+              <h3 className="mt-3 text-xl font-bold tracking-tight text-foreground">
+                {p.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground flex-1">
+                {p.body}
+              </p>
+              <p className="mt-6 border-t border-border pt-4 text-xs font-medium text-foreground">
+                {p.proof}
+              </p>
+            </div>
           ))}
         </div>
       </div>
