@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SEO } from "@/components/SEO";
 
 const skillCategories = [
   {
@@ -44,6 +45,11 @@ const Skills = () => {
 
   return (
     <main className="min-h-screen bg-background">
+      <SEO
+        title="Skills & Tech Stack – Gideon Otuedor"
+        description="Technical expertise in React, Next.js, Vue.js, TypeScript, Tailwind CSS, Node.js, CI/CD, and accessible high-performance UI architecture."
+        path="/skills"
+      />
       <Navbar />
       
       <section className="section-padding pt-24 relative" ref={ref}>

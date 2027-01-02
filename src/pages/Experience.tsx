@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SEO } from "@/components/SEO";
 
 const experiences = [
   {
@@ -74,6 +75,11 @@ const Experience = () => {
 
   return (
     <main className="min-h-screen bg-background">
+      <SEO
+        title="Experience – Gideon Otuedor"
+        description="Explore Gideon Otuedor's engineering leadership and software development experience across Complustech, Venus LMS, Quiver, and Product Drive."
+        path="/experience"
+      />
       <Navbar />
       
       <section className="section-padding pt-24 relative" ref={ref}>

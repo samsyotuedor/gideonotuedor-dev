@@ -10,6 +10,7 @@ import quizBuilderImg from "@/assets/projects/quiz-builder.png";
 
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SEO } from "@/components/SEO";
 import { useSanityProjects } from "@/hooks/useSanityProjects";
 
 const localProjects = [
@@ -70,6 +71,11 @@ const Projects = () => {
 
   return (
     <main className="min-h-screen bg-background">
+      <SEO
+        title="Projects – Gideon Otuedor"
+        description="Browse software projects built by Gideon Otuedor including ChurchPlus, Venus LMS, Quiz Builder, Quiver, and Payment Reminder."
+        path="/projects"
+      />
       <Navbar />
       
       <section className="section-padding pt-24 relative" ref={ref}>

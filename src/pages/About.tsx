@@ -14,6 +14,7 @@ import gitLogo from "@/assets/skills/git.svg";
 
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SEO } from "@/components/SEO";
 
 const tools = [
   { name: "JavaScript", logo: javascriptLogo },
@@ -44,6 +45,11 @@ const About = () => {
 
   return (
     <main className="min-h-screen bg-background">
+      <SEO
+        title="About Gideon Otuedor – Software Developer & CTO"
+        description="Learn about Gideon Otuedor, a Lagos-based Software Developer and CTO with 5+ years building scalable products, design systems, and 3D web experiences."
+        path="/about"
+      />
       <Navbar />
       
       <section className="section-padding pt-20 md:pt-24 relative" ref={ref}>

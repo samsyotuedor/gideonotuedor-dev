@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SEO } from "@/components/SEO";
 import { EarthCanvas } from "@/components/canvas";
 
 const Contact = () => {
@@ -64,6 +65,11 @@ const Contact = () => {
 
   return (
     <main className="min-h-screen bg-background">
+      <SEO
+        title="Contact – Gideon Otuedor"
+        description="Get in touch with Gideon Otuedor to discuss software engineering roles, technical leadership, product builds, or web development collaborations."
+        path="/contact"
+      />
       <Navbar />
       
       <section className="section-padding pt-24 relative" ref={ref}>
